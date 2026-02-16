@@ -1,0 +1,202 @@
+{
+  "name": "lefthook-helper",
+  "displayName": "Lefthook Helper",
+  "description": "VS Code extension for Lefthook integration, inspired by pre-commit-helper.",
+  "version": "0.0.1",
+  "publisher": "antigravity",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:lefthook-helper.runCurrentFile",
+    "onCommand:lefthook-helper.runAllFiles",
+    "onCommand:lefthook-helper.runFixesCurrentFile",
+    "onCommand:lefthook-helper.runFixesAllFiles",
+    "onCommand:lefthook-helper.runChecksCurrentFile",
+    "onCommand:lefthook-helper.runChecksAllFiles"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "lefthook-helper.runCurrentFile",
+        "title": "Lefthook: Run (Current File)"
+      },
+      {
+        "command": "lefthook-helper.runAllFiles",
+        "title": "Lefthook: Run (All Files)"
+      },
+      {
+        "command": "lefthook-helper.runFixesCurrentFile",
+        "title": "Lefthook: Run Fixes (Current File)"
+      },
+      {
+        "command": "lefthook-helper.runFixesAllFiles",
+        "title": "Lefthook: Run Fixes (All Files)"
+      },
+      {
+        "command": "lefthook-helper.runChecksCurrentFile",
+        "title": "Lefthook: Run Checks (Current File)"
+      },
+      {
+        "command": "lefthook-helper.runChecksAllFiles",
+        "title": "Lefthook: Run Checks (All Files)"
+      }
+    ],
+    "configuration": {
+      "title": "Lefthook Helper",
+      "properties": {
+        "lefthook-helper.executablePath": {
+          "type": "string",
+          "default": "lefthook",
+          "description": "Path to the lefthook executable. Useful for mise/asdf users."
+        },
+        "lefthook-helper.configPath": {
+          "type": "string",
+          "default": "lefthook.yml",
+          "description": "Path to the lefthook configuration file."
+        },
+        "lefthook-helper.runOnSave": {
+          "type": "string",
+          "default": "none",
+          "enum": [
+            "checks",
+            "fixes",
+            "all hooks",
+            "none"
+          ],
+          "description": "Run lefthook commands on save."
+        }
+      }
+    },
+    "problemMatchers": [
+      {
+        "name": "hadolint",
+        "owner": "hadolint",
+        "pattern": [
+          {
+            "regexp": "^(.+):(\\d+) (\\w+) (\\w+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "code": 3,
+            "severity": 4,
+            "message": 5
+          }
+        ]
+      },
+      {
+        "name": "ruff",
+        "owner": "ruff",
+        "pattern": [
+          {
+            "regexp": "^(.*?):(\\d+):(\\d+): (\\w+) (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "code": 4,
+            "message": 5
+          }
+        ]
+      },
+      {
+        "name": "checkov",
+        "owner": "checkov",
+        "pattern": [
+          {
+            "regexp": "^(.*?):(\\d+)-(?:\\d+): (\\w+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "code": 3,
+            "message": 4
+          }
+        ]
+      },
+      {
+        "name": "yamllint",
+        "owner": "yamllint",
+        "pattern": [
+          {
+            "regexp": "^(.+):(\\d+):(\\d+): \\[(.*)\\] (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          }
+        ]
+      },
+      {
+        "name": "actionlint",
+        "owner": "actionlint",
+        "pattern": [
+          {
+            "regexp": "^(.+):(\\d+):(\\d+): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "message": 4
+          }
+        ]
+      },
+      {
+        "name": "pyright",
+        "owner": "pyright",
+        "pattern": [
+          {
+            "regexp": "^(.*?):(\\d+):(\\d+) - (error|warning): (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          }
+        ]
+      },
+      {
+        "name": "tflint",
+        "owner": "tflint",
+        "pattern": [
+          {
+            "regexp": "^(.+):(\\d+):(\\d+): (Error|Warning|Notice) - (.*)$",
+            "file": 1,
+            "line": 2,
+            "column": 3,
+            "severity": 4,
+            "message": 5
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/glob": "^7.2.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/mocha": "^9.1.0",
+    "@types/node": "16.x",
+    "@types/vscode": "^1.96.0",
+    "@vscode/test-electron": "^2.1.2",
+    "eslint": "^10.0.0",
+    "glob": "^7.2.0",
+    "globals": "^17.3.0",
+    "mocha": "^9.2.1",
+    "typescript": "^4.5.5",
+    "typescript-eslint": "^8.55.0"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

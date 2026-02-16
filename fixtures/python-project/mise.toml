@@ -1,0 +1,8 @@
+[tools]
+python = "3.12"
+lefthook = "latest"
+ruff = "latest"
+
+[tasks]
+lint = "ruff check ."
+fix = "ruff check --fix ."
